@@ -12,7 +12,7 @@
 # The base image digest and ARCH_SNAPSHOT are the same as in Dockerfile, so
 # both images run the same Faust. Move them together.
 
-FROM archlinux:base-devel@sha256:fa2d4ce3310ddd90a4208e5168be8ad367da5129af1245f38fd2d803bcbe3239
+FROM archlinux:base-devel@sha256:949ecb1661609ab7e8f6854ba03efd62792e7a796313738e94b040c095c20d91
 
 ARG ARCH_SNAPSHOT=2026/10/23
 
