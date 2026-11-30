@@ -52,9 +52,9 @@ jobs:
       # distributions than the Arch toolchain image's would. Compiling Faust
       # is the slowest part of this job, so the image's layers are cached
       # between runs and rebuilt only when Dockerfile.release changes.
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: Build release toolchain image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.release
@@ -100,9 +100,9 @@ jobs:
         run: docker run --rm -v "$PWD":/src -w /src ubuntu:22.04 tools/release/check-portable.sh dist/unpacked
       - name: Check the plugins link on Debian 12
         run: docker run --rm -v "$PWD":/src -w /src debian:12 tools/release/check-portable.sh dist/unpacked
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: Build toolchain image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile
