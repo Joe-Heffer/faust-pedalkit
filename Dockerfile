@@ -18,13 +18,14 @@
 #   (https://archive.archlinux.org/), so pacman installs the package versions
 #   of that day. Bump it by hand to move to a newer Faust.
 
-FROM archlinux:base-devel@sha256:624bdc7fc6615155d67bc34cf7146c0c9fd0e3c92943977da63a630e4ca49c30
+FROM archlinux:base-devel@sha256:949ecb1661609ab7e8f6854ba03efd62792e7a796313738e94b040c095c20d91
 
 ARG ARCH_SNAPSHOT=2026/10/23
 ARG PLUGINVAL_VERSION=v1.0.4
 ARG CLAP_VALIDATOR_URL=https://github.com/free-audio/clap-validator/releases/download/0.4.1/clap-validator-0.4.1-127-g152b982-ubuntu-22.04.zip
 
-# git and cmake build VST3 bundles against the VST3 SDK; alsa-lib,
+# git and cmake build VST3 bundles against the VST3 SDK, and ccache saves
+# compiling the SDK again for each effect (see CCACHE in the Makefile); alsa-lib,
 # fontconfig and freetype2 are pluginval's runtime libraries. The
 # clap-validator release zip wraps a tarball holding the single binary.
 # The archive is the only server in the mirror list, so pacman has nothing to
@@ -35,7 +36,7 @@ RUN echo "Server = https://archive.archlinux.org/repos/${ARCH_SNAPSHOT}/\$repo/o
  && for attempt in 1 2 3; do \
         pacman -Syu --noconfirm --needed \
             faust lv2 lv2lint boost python python-numpy python-matplotlib \
-            cmake git unzip alsa-lib fontconfig freetype2 \
+            cmake ccache git unzip alsa-lib fontconfig freetype2 \
         && break; \
         [ "$attempt" = 3 ] && exit 1; \
         echo "pacman failed (attempt $attempt of 3), retrying in 30 s"; \
