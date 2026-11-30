@@ -59,7 +59,7 @@ in → DC block (5 Hz) ─┬→ envelope (peak, attack/release, in dB)
 
 ## 4. Draft controls
 
-All values are **chosen** and will be retuned by ear. The order is fixed once released.
+All values are **chosen** and will be tuned again by ear. The order is fixed once released.
 
 | # | Label | Unit | Range | Default | Purpose |
 |---|---|---|---|---|---|
@@ -97,7 +97,7 @@ These become `tests/digsplit/test_targets.py` and `test_dynamics.py`, beside the
 3. **The crossover follows the level.** The crossover meter (or, if the renderer cannot read bargraphs, the low-band level inferred from the output) moves monotonically from Soft Xover to Hard Xover as a 200 Hz tone rises from Sensitivity to Sensitivity + Range, and stays within 5 % of each end outside that span.
 4. **Hard notes stay tight.** At Drive 70, a 41 Hz tone at −6 dBFS has at least 10 dB less THD with the default settings than with Hard Xover set equal to Soft Xover (a fixed 80 Hz split).
 5. **Soft notes get grit.** At Drive 70, a 41 Hz tone at −30 dBFS has at least 6 dB more harmonic content in 100 Hz to 1 kHz than with Soft Xover set equal to Hard Xover (a fixed 300 Hz split).
-6. **Bloom over a note.** On `pluck` at −6 dBFS, `harmonics_over_time` shows the H3-to-H1 ratio rising by at least 6 dB between the first 50 ms and the 500 to 800 ms window. Inverted (Hard Xover 80, Soft Xover 300), the same ratio falls. This target competes with ordinary cleanup: as the note decays, the shaper also clips less. If the measurement shows cleanup winning at the defaults, the notes say so and Range or Drive is retuned, rather than the target being dropped silently.
+6. **Bloom over a note.** On `pluck` at −6 dBFS, `harmonics_over_time` shows the H3-to-H1 ratio rising by at least 6 dB between the first 50 ms and the 500 to 800 ms window. Inverted (Hard Xover 80, Soft Xover 300), the same ratio falls. This target competes with ordinary cleanup: as the note decays, the shaper also clips less. If the measurement shows cleanup winning at the defaults, the notes say so and Range or Drive is adjusted, rather than the target being dropped silently.
 7. **Response sets the recovery.** After a −6 dBFS burst, the crossover is back within 10 % of Soft Xover after about 3 × Response, at Response 50 ms and 500 ms.
 8. **No pumping on a steady note.** On a sustained 41 Hz tone, the crossover ripples by under 5 % (the release must not follow single cycles).
 9. **Aliasing.** The `RENDER_1X` comparison: 4x lowers the worst alias by at least 20 dB at 441 Hz at Drive 100.
@@ -115,8 +115,8 @@ Each phase ends with a commit to this PR. The PR stays a draft until phase 6 pas
 * **Phase 2: library.** Add `envDb` and `lr4splitv` to `src/lib/pedalkit.lib`, documented in `AGENTS.md` and `docs/development/pedalkit-lib.md`. Check whether BassGrit can use `lr4splitv` with a fixed `fc` without its measured results changing, and move it over if so. Check whether `tests/lib/render-arch.cpp` can report a bargraph over time; if not, add that (it would help every envelope-driven effect).
 * **Phase 3: DSP.** `src/digsplit.dsp`, version 0.1.0, `lv2class "DistortionPlugin"`.
 * **Phase 4: tests.** The minimum set, the `RENDER_1X` comparison, `test_targets.py`, `test_dynamics.py` and `test_presets.py`. Plots as SVG, numbers as CSV.
-* **Phase 5: presets and docs.** `src/digsplit.presets.toml` (tight pick, fingerstyle bloom, inverted “dig for dirt”, and a fixed-split setting for comparison), `docs/digsplit/index.md` with the download marker, the changelog with `## [0.1.0]`, the table rows and the nav. No circuit notes, so no schematic.
-* **Phase 6: checks.** `make lv2 lint test`, `make vst3 pluginval`, `make clap clap-validate`, `make test web docs` and `make check`, all with `FX=digsplit`. Read every plot, then mark the PR ready.
+* **Phase 5: presets and docs.** `src/digsplit.presets.toml` (tight pick, fingerstyle bloom, inverted “dig for dirt”, and a fixed-split setting for comparison), `docs/digsplit/index.md` with the download marker, the standard page sections, every control and preset listed and a CSV link under every plot; `docs/digsplit/changelog.md` with `## [0.1.0]`; the README and effects table rows, the home page card and the nav entries under *Effects*. No circuit notes, so no schematic.
+* **Phase 6: checks.** `make lv2 lint test`, `make vst3 pluginval`, `make clap clap-validate`, `make test web schematics docs`, `make check-outputs OUTPUTS="lv2 vst3 clap measurements"` and `make check`, with `FX=digsplit` on the `make` targets that take it. Read every plot, then mark the PR ready.
 
 ## 9. What only listening can decide
 
