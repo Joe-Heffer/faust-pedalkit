@@ -138,6 +138,8 @@ nav:
       - Linting and CI: development/ci.md
       - Releasing: development/releasing.md
       - Logo: development/logo.md
+      - Plans:
+          - DigSplit: development/plans/digsplit.md
   - About:
       - about.md
       - Where this project sits: ecosystem.md
