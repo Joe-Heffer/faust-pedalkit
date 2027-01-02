@@ -18,7 +18,7 @@
 #   (https://archive.archlinux.org/), so pacman installs the package versions
 #   of that day. Bump it by hand to move to a newer Faust.
 
-FROM archlinux:base-devel@sha256:754e5935939a70ad97ee24578ecab61bd0d04575d9d6ad0a4063bda57c825d36
+FROM archlinux:base-devel@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8
 
 ARG ARCH_SNAPSHOT=2026/10/23
 ARG PLUGINVAL_VERSION=v1.0.4
